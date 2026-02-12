@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>.</title>
+
+<style>
+body{
+    margin:0;
+    background: radial-gradient(circle at center, #120000, #000000 70%);
+    font-family: Arial, Helvetica, sans-serif;
+    color:white;
+    overflow-x:hidden;
+}
+
+.container{
+    max-width:1100px;
+    margin:auto;
+    padding:60px 20px;
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px,1fr));
+    gap:20px;
+    position:relative;
+    z-index:2;
+}
+
+.card{
+    background:rgba(255,0,0,0.05);
+    border:1px solid rgba(255,0,0,0.25);
+    border-radius:14px;
+    padding:25px 15px;
+    text-align:center;
+    transition:.25s ease;
+    position:relative;
+    overflow:hidden;
+}
+
+.card::before{
+    content:"";
+    position:absolute;
+    top:-100%;
+    left:-100%;
+    width:200%;
+    height:200%;
+    background:linear-gradient(
+        120deg,
+        transparent 40%,
+        rgba(255,255,255,0.08),
+        transparent 60%
+    );
+    transform:rotate(25deg);
+    transition:.6s;
+}
+
+.card:hover::before{
+    top:100%;
+    left:100%;
+}
+
+.card:hover{
+    border-color:#ff2a2a;
+}
+
+.number{
+    font-size:28px;
+    margin-bottom:12px;
+    letter-spacing:2px;
+}
+
+.visit{
+    padding:8px 16px;
+    border-radius:8px;
+    border:1px solid #ff2a2a;
+    background:transparent;
+    color:white;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.visit:hover{
+    background:#ff2a2a;
+    box-shadow:0 0 14px rgba(255,0,0,.5);
+}
+
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    z-index:0;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+<div class="container" id="grid"></div>
+
+<script>
+/* =========================
+   UNIQUE LINKS FOR EACH BOX
+========================= */
+const links = [
+"https://example.com/1",
+"https://example.com/2",
+"https://example.com/3",
+"https://example.com/4",
+"https://example.com/5",
+"https://example.com/6",
+"https://example.com/7",
+"https://example.com/8",
+"https://example.com/9",
+"https://example.com/10",
+"https://example.com/11",
+"https://example.com/12",
+"https://example.com/13",
+"https://example.com/14",
+"https://example.com/15",
+"https://example.com/16",
+"https://example.com/17",
+"https://example.com/18",
+"https://example.com/19",
+"https://example.com/20",
+"https://example.com/21",
+"https://example.com/22",
+"https://example.com/23",
+"https://example.com/24",
+"https://example.com/25",
+"https://example.com/26",
+"https://example.com/27",
+"https://example.com/28",
+"https://example.com/29",
+"https://example.com/30"
+];
+
+const grid = document.getElementById("grid");
+
+links.forEach((link, i) => {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    card.innerHTML = `
+        <div class="number">${String(i+1).padStart(2,"0")}</div>
+        <button class="visit" onclick="window.location.href='${link}'">Visit</button>
+    `;
+
+    grid.appendChild(card);
+});
+
+/* =========================
+   PARTICLES
+========================= */
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+for(let i=0;i<90;i++){
+    particles.push({
+        x: Math.random()*canvas.width,
+        y: Math.random()*canvas.height,
+        r: Math.random()*2+.5,
+        vx:(Math.random()-.5)*0.4,
+        vy:(Math.random()-.5)*0.4
+    });
+}
+
+function animate(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle="rgba(255,40,40,0.9)";
+
+    particles.forEach(p=>{
+        p.x+=p.vx;
+        p.y+=p.vy;
+        if(p.x<0||p.x>canvas.width) p.vx*=-1;
+        if(p.y<0||p.y>canvas.height) p.vy*=-1;
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+        ctx.fill();
+    });
+
+    requestAnimationFrame(animate);
+}
+animate();
+
+window.onresize=()=>{
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+};
+</script>
+
+</body>
+</html>
